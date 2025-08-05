@@ -1,0 +1,206 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: black; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+
+<script>
+// main.js
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.z = 5;
+
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// Create floating "I love you" texts
+const loader = new THREE.FontLoader();
+loader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', function (font) {
+  const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+  for (let i = 0; i < 50; i++) {
+    const textGeo = new THREE.TextGeometry('I love you so much <3', {
+      font: font,
+      size: 0.2,
+      height: 0.01,
+    });
+
+    const mesh = new THREE.Mesh(textGeo, material);
+    mesh.position.set(
+      (Math.random() - 0.5) * 10,
+      (Math.random() - 0.5) * 10,
+      (Math.random() - 0.5) * 10
+    );
+    scene.add(mesh);
+  }
+for (let i = 0; i < 50; i++) {
+    const textGeo = new THREE.TextGeometry('Happy Anniversary <3', {
+      font: font,
+      size: 0.2,
+      height: 0.01,
+    });
+
+    const mesh = new THREE.Mesh(textGeo, material);
+    mesh.position.set(
+      (Math.random() - 0.5) * 10,
+      (Math.random() - 0.5) * 10,
+      (Math.random() - 0.5) * 10
+    );
+    scene.add(mesh);
+  }
+  animate();
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  scene.rotation.y += 0.001;
+  renderer.render(scene, camera);
+}
+</script>
+
+<script>
+    // Load a texture (image) and map it onto a plane
+const textureLoader= new THREE.TextureLoader();
+
+textureLoader.load('beach solo.jpg', (texture) => {
+  const geometry = new THREE.PlaneGeometry(1, 1); // width, height
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+  const plane = new THREE.Mesh(geometry, material);
+
+  // Random position in 3D space
+  plane.position.set(
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10
+  );
+
+  scene.add(plane);
+});
+
+</script>
+
+<script>
+    // Load a texture (image) and map it onto a plane
+const textureLoader2 = new THREE.TextureLoader();
+
+textureLoader.load('beach solo 2.jpg', (texture) => {
+  const geometry = new THREE.PlaneGeometry(1, 1); // width, height
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+  const plane = new THREE.Mesh(geometry, material);
+
+  // Random position in 3D space
+  plane.position.set(
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10
+  );
+
+  scene.add(plane);
+});
+
+</script>
+<script>
+    // Load a texture (image) and map it onto a plane
+const textureLoader3 = new THREE.TextureLoader();
+
+textureLoader.load('airport selfie.jpg', (texture) => {
+  const geometry = new THREE.PlaneGeometry(1, 1); // width, height
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+  const plane = new THREE.Mesh(geometry, material);
+
+  // Random position in 3D space
+  plane.position.set(
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10
+  );
+
+  scene.add(plane);
+});
+
+</script>
+<script>
+    // Load a texture (image) and map it onto a plane
+const textureLoader4 = new THREE.TextureLoader();
+
+textureLoader.load('central pattaya.jpg', (texture) => {
+  const geometry = new THREE.PlaneGeometry(1, 1); // width, height
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+  const plane = new THREE.Mesh(geometry, material);
+
+  // Random position in 3D space
+  plane.position.set(
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10
+  );
+
+  scene.add(plane);
+});
+
+</script>
+<script>
+    // Load a texture (image) and map it onto a plane
+const textureLoader5 = new THREE.TextureLoader();
+
+textureLoader5.load('central world selfie.jpg', (texture) => {
+  const geometry = new THREE.PlaneGeometry(1, 1); // width, height
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+  const plane = new THREE.Mesh(geometry, material);
+
+  // Random position in 3D space
+  plane.position.set(
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10
+  );
+
+  scene.add(plane);
+});
+
+</script>
+<script>
+    // Load a texture (image) and map it onto a plane
+const textureLoader6 = new THREE.TextureLoader();
+
+textureLoader6.load('feet.jpg', (texture) => {
+  const geometry = new THREE.PlaneGeometry(1, 1); // width, height
+  const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+  const plane = new THREE.Mesh(geometry, material);
+
+  // Random position in 3D space
+  plane.position.set(
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10,
+    (Math.random() - 0.5) * 10
+  );
+
+  scene.add(plane);
+});
+
+</script>
+
+<script>
+    function animate() {
+  requestAnimationFrame(animate);
+  scene.children.forEach(obj => {
+    if (obj instanceof THREE.Mesh) {
+      obj.rotation.y += 0.001;
+    }
+  });
+  renderer.render(scene, camera);
+}
+animate();
+</script>
